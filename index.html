@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CryptoSuite | Euclides, Euclides Extendido y AES</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+
+  <!-- Navigation sidebar or layout topbar -->
+  <div class="app-container">
+    <header class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="brand-name">
+          <h2>CryptoSuite</h2>
+          <span>Criptografía Académica</span>
+        </div>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema" type="button">
+          <span class="theme-icon-sun">☀️</span>
+          <span class="theme-icon-moon">🌙</span>
+        </button>
+      </div>
+      
+      <nav class="sidebar-nav" aria-label="Menú principal">
+        <button id="btn-euclid" class="nav-item active" type="button">
+          <span class="icon">📐</span>
+          <span class="label">Algoritmo Euclides</span>
+        </button>
+        <button id="btn-extended" class="nav-item" type="button">
+          <span class="icon">🧮</span>
+          <span class="label">Euclides Extendido</span>
+        </button>
+        <button id="btn-aes-ped" class="nav-item" type="button">
+          <span class="icon">🔐</span>
+          <span class="label">AES Paso a Paso</span>
+        </button>
+        <button id="btn-aes-ops" class="nav-item" type="button">
+          <span class="icon">🛡️</span>
+          <span class="label">AES Operativo (GCM)</span>
+        </button>
+        <button id="btn-defense" class="nav-item" type="button">
+          <span class="icon">📚</span>
+          <span class="label">Teoría y Defensa</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="university-tag">Entrega Universitaria</p>
+        <p class="date-tag">Miércoles 15 de Julio, 2026</p>
+      </div>
+    </header>
+
+    <main class="app-content">
+      
+      <!-- TAB 1: EUCLID -->
+      <section id="panel-euclid" class="tab-panel active" aria-labelledby="title-euclid">
+        <div class="panel-header">
+          <span class="badge">Matemática Discreta</span>
+          <h1 id="title-euclid">Algoritmo de Euclides</h1>
+          <p class="subtitle">Calcula el Máximo Común Divisor (MCD) entre dos números enteros mediante divisiones sucesivas.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card form-card">
+            <h2>Datos de Entrada</h2>
+            <p class="muted">Ingrese los números enteros a y b para calcular su MCD.</p>
+            
+            <div class="form-group">
+              <label for="gcd-preset-select">Casos de Prueba / Demostraciones</label>
+              <select id="gcd-preset-select">
+                <option value="">-- Seleccionar un preset --</option>
+                <option value="standard">MCD Estándar (252, 198) = 18</option>
+                <option value="primes">Primos entre sí (101, 103) = 1</option>
+                <option value="large">Valores Grandes (123456, 7890) = 6</option>
+                <option value="rsa">RSA Modular (65537, 2400) = 1</option>
+              </select>
+            </div>
+
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="gcd-a">Número A (dividendo inicial)</label>
+                <input id="gcd-a" type="text" inputmode="numeric" value="252" placeholder="Ej. 252">
+              </div>
+              <div class="form-group">
+                <label for="gcd-b">Número B (divisor inicial)</label>
+                <input id="gcd-b" type="text" inputmode="numeric" value="198" placeholder="Ej. 198">
+              </div>
+            </div>
+
+            <button id="run-gcd" class="btn btn-primary" type="button">
+              <span>Calcular MCD</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <div class="card result-card">
+            <h2>Resultado y Procedimiento</h2>
+            <div id="gcd-result" class="result-placeholder">
+              <div class="empty-state">
+                <span class="empty-icon">📐</span>
+                <p>Presione "Calcular MCD" para ver el procedimiento matemático.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: EXTENDED EUCLID -->
+      <section id="panel-extended" class="tab-panel" aria-labelledby="title-extended">
+        <div class="panel-header">
+          <span class="badge">Teorema de Bézout</span>
+          <h1 id="title-extended">Algoritmo de Euclides Extendido</h1>
+          <p class="subtitle">Calcula los coeficientes enteros x e y tales que <strong>a·x + b·y = MCD(a, b)</strong>.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card form-card">
+            <h2>Datos de Entrada</h2>
+            <p class="muted">Ingrese los números a y b para obtener la identidad de Bézout o inverso modular.</p>
+            
+            <div class="form-group">
+              <label for="extended-preset-select">Casos de Prueba / Demostraciones</label>
+              <select id="extended-preset-select">
+                <option value="">-- Seleccionar un preset --</option>
+                <option value="standard">Identidad Estándar (240, 46)</option>
+                <option value="inverse-exist">Inverso Modular Existente (10, 17) -> 10⁻¹ mod 17</option>
+                <option value="inverse-fail">Inverso Modular Inexistente (4, 8)</option>
+                <option value="rsa-inv">RSA Clave Privada (65537, 2400) -> d</option>
+              </select>
+            </div>
+
+            <div class="form-group-checkbox" style="margin-bottom: 16px;">
+              <label class="checkbox-label" for="extended-calc-inverse" style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" id="extended-calc-inverse" style="width: auto; cursor: pointer;">
+                <span>Calcular Inverso Modular (A⁻¹ mod B)</span>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="extended-a" id="label-extended-a">Número A</label>
+                <input id="extended-a" type="text" inputmode="numeric" value="240" placeholder="Ej. 240">
+              </div>
+              <div class="form-group">
+                <label for="extended-b" id="label-extended-b">Número B</label>
+                <input id="extended-b" type="text" inputmode="numeric" value="46" placeholder="Ej. 46">
+              </div>
+            </div>
+
+            <button id="run-extended" class="btn btn-primary" type="button">
+              <span id="btn-text-extended">Calcular Coeficientes</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <div class="card result-card">
+            <h2>Identidad de Bézout</h2>
+            <div id="extended-result" class="result-placeholder">
+              <div class="empty-state">
+                <span class="empty-icon">🧮</span>
+                <p>Presione "Calcular Coeficientes" para ver los pasos y la combinación lineal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PEDAGOGICAL AES -->
+      <section id="panel-aes-ped" class="tab-panel" aria-labelledby="title-aes-ped">
+        <div class="panel-header">
+          <span class="badge">Simulación AES-128</span>
+          <h1 id="title-aes-ped">AES Educativo Paso a Paso</h1>
+          <p class="subtitle">Inspeccione el estado interno (matriz 4x4) y las transformaciones de AES en cada una de sus 10 rondas.</p>
+        </div>
+
+        <div class="aes-dashboard">
+          <!-- Control Panel -->
+          <div class="card control-panel-aes">
+            <div class="control-header">
+              <h2>Configuración del Algoritmo</h2>
+              <div class="quick-actions">
+                <button id="aes-ped-preset" class="btn btn-secondary btn-sm" type="button">Vector de Prueba FIPS</button>
+                <button id="aes-ped-rand-key" class="btn btn-secondary btn-sm" type="button">Clave Aleatoria</button>
+              </div>
+            </div>
+
+            <div class="aes-input-grid">
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="aes-ped-key">Clave Secreta (16 bytes)</label>
+                  <select id="aes-ped-key-format" aria-label="Formato de la clave">
+                    <option value="ascii">ASCII (Texto)</option>
+                    <option value="hex" selected>Hexadecimal</option>
+                  </select>
+                </div>
+                <input id="aes-ped-key" type="text" value="000102030405060708090a0b0c0d0e0f" class="code-font" placeholder="Ej. 0001020304050607...">
+                <span class="input-hint" id="aes-ped-key-hint">Hex: 32 caracteres (0-9, a-f)</span>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="aes-ped-data">Datos / Mensaje</label>
+                  <select id="aes-ped-data-format" aria-label="Formato de los datos">
+                    <option value="ascii" selected>ASCII (Texto)</option>
+                    <option value="hex">Hexadecimal</option>
+                  </select>
+                </div>
+                <textarea id="aes-ped-data" class="code-font" placeholder="Escriba texto o hex de entrada...">Mensaje de prueba AES-128!</textarea>
+                <span class="input-hint" id="aes-ped-data-hint">ASCII: se aplicará relleno PKCS#7 si es necesario.</span>
+              </div>
+            </div>
+
+            <div class="aes-action-buttons">
+              <button id="aes-ped-encrypt" class="btn btn-primary" type="button">
+                <span>Cifrar (Paso a Paso)</span>
+              </button>
+              <button id="aes-ped-decrypt" class="btn btn-secondary-accent" type="button">
+                <span>Descifrar (Paso a Paso)</span>
+              </button>
+            </div>
+
+            <!-- Block Selector (hidden until processed) -->
+            <div id="aes-ped-block-selector-container" class="block-selector-container hidden">
+              <h3>Seleccionar Bloque para Visualizar</h3>
+              <div id="aes-ped-blocks-list" class="blocks-flex">
+                <!-- Dynamically populated buttons for block selection -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Step Visualizer -->
+          <div id="aes-ped-visualizer" class="card visualizer-card hidden">
+            <div class="visualizer-header">
+              <h2>Visualizador del Estado Interno</h2>
+              <div class="visualizer-tabs">
+                <button id="tab-visualizer-rounds" class="vis-tab active" type="button">Rondas y Matrices</button>
+                <button id="tab-visualizer-keys" class="vis-tab" type="button">Claves de Ronda</button>
+              </div>
+            </div>
+
+            <!-- VIEW 1: ROUNDS AND MATRICES -->
+            <div id="vis-view-rounds" class="vis-content active">
+              <div class="visualizer-layout">
+                <!-- Left: List of steps -->
+                <div class="steps-sidebar">
+                  <h3>Lista de Operaciones</h3>
+                  <div id="aes-steps-list" class="steps-list">
+                    <!-- Dynamically populated list of steps -->
+                  </div>
+                </div>
+
+                <!-- Right: Detailed step inspect -->
+                <div class="step-detail-panel">
+                  <div class="step-meta">
+                    <h3 id="step-detail-name">Estado Inicial</h3>
+                    <span id="step-detail-round-badge" class="round-badge">Ronda 0</span>
+                  </div>
+                  <p id="step-detail-desc" class="step-explanation">Representación del bloque en una matriz de 4x4 (column-major).</p>
+
+                  <div class="matrices-container">
+                    <div class="matrix-box">
+                      <h4>Matriz de Estado (State)</h4>
+                      <div class="matrix-wrapper">
+                        <table class="aes-matrix" id="matrix-state-table">
+                          <!-- Dynamically populated -->
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="matrix-box" id="matrix-key-box">
+                      <h4>Clave de Ronda (Round Key)</h4>
+                      <div class="matrix-wrapper">
+                        <table class="aes-matrix" id="matrix-key-table">
+                          <!-- Dynamically populated -->
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 2: EXPANDED KEY WALKTHROUGH -->
+            <div id="vis-view-keys" class="vis-content">
+              <h3>Expansión de la Clave (AES-128 Key Schedule)</h3>
+              <p class="muted">A partir de la clave secreta de 128 bits, se generan 11 claves de ronda (16 bytes cada una) usando la función de expansión.</p>
+              
+              <div class="keys-expanded-grid" id="keys-expanded-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: OPERATIONAL AES -->
+      <section id="panel-aes-ops" class="tab-panel" aria-labelledby="title-aes-ops">
+        <div class="panel-header">
+          <span class="badge">Estándar Seguro (Producción)</span>
+          <h1 id="title-aes-ops">AES-256-GCM con Web Crypto</h1>
+          <p class="subtitle">Cifrado de alto rendimiento con autenticación de datos integrada utilizando la API de criptografía nativa del navegador.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card form-card">
+            <h2>Cifrar Mensaje</h2>
+            <p class="muted">Utiliza AES-GCM-256 con derivación de clave PBKDF2, salt aleatorio de 16 bytes e IV aleatorio de 12 bytes.</p>
+            
+            <div class="form-group">
+              <label for="ops-plain-text">Texto Plano</label>
+              <textarea id="ops-plain-text" placeholder="Escriba el mensaje confidencial aquí...">Este es un mensaje seguro en tránsito usando criptografía nativa del navegador.</textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="ops-password">Contraseña para derivar clave</label>
+              <input id="ops-password" type="password" value="clave-secreta-segura">
+            </div>
+
+            <button id="ops-encrypt" class="btn btn-primary" type="button">
+              <span>Cifrar y Generar Paquete</span>
+            </button>
+          </div>
+
+          <div class="card result-card">
+            <h2>Paquete Cifrado (Formato JSON)</h2>
+            <div class="ops-result-layout">
+              <div class="form-group">
+                <label for="ops-cipher-package">JSON de Salida (Cifrado + Salt + IV)</label>
+                <textarea id="ops-cipher-package" placeholder="Aquí aparecerá el JSON cifrado..." class="code-font"></textarea>
+              </div>
+
+              <div class="ops-decrypt-actions">
+                <button id="ops-decrypt" class="btn btn-secondary" type="button">
+                  <span>Descifrar Paquete</span>
+                </button>
+              </div>
+
+              <div id="ops-result-output" class="ops-result-box">
+                <!-- Status/Decrypted content shows here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: THEORY AND DEFENSE -->
+      <section id="panel-defense" class="tab-panel" aria-labelledby="title-defense">
+        <div class="panel-header">
+          <span class="badge">Apoyo para Exposición</span>
+          <h1 id="title-defense">Teoría y Puntos de Defensa</h1>
+          <p class="subtitle">Guía conceptual y justificaciones de diseño técnico para responder preguntas durante la presentación ante el profesor.</p>
+        </div>
+
+        <div class="theory-grid">
+          <!-- Card 1 -->
+          <div class="card theory-card">
+            <div class="theory-header">
+              <span class="number-badge">1</span>
+              <h3>Algoritmo de Euclides</h3>
+            </div>
+            <p><strong>Fundamento matemático:</strong> Basado en el teorema que establece que el MCD de dos enteros <code>a</code> y <code>b</code> (con <code>a > b</code>) es igual al MCD de <code>b</code> y el residuo de la división <code>a / b</code> (es decir, <code>a mod b</code>).</p>
+            <div class="equation">
+              <code>MCD(a, b) = MCD(b, a mod b)</code>
+            </div>
+            <p>El proceso se repite sucesivamente hasta que el residuo es <code>0</code>. El último residuo distinto de cero es el Máximo Común Divisor.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card theory-card">
+            <div class="theory-header">
+              <span class="number-badge">2</span>
+              <h3>Euclides Extendido</h3>
+            </div>
+            <p><strong>Identidad de Bézout:</strong> Asegura que si <code>d = MCD(a, b)</code>, entonces existen enteros <code>x</code> e <code>y</code> tales que:</p>
+            <div class="equation">
+              <code>a·x + b·y = MCD(a, b)</code>
+            </div>
+            <p><strong>Uso en criptografía:</strong> Es el pilar para encontrar el <strong>inverso multiplicativo modular</strong>. Por ejemplo, en RSA, se utiliza para calcular la clave privada <code>d</code> a partir del exponente público <code>e</code> y la función de Euler <code>φ(n)</code>, resolviendo la ecuación <code>e·d ≡ 1 (mod φ(n))</code>.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card theory-card">
+            <div class="theory-header">
+              <span class="number-badge">3</span>
+              <h3>AES-128 vs AES-256</h3>
+            </div>
+            <p><strong>Diferencias clave:</strong></p>
+            <ul>
+              <li><strong>Tamaño de clave:</strong> AES-128 usa claves de 16 bytes (10 rondas), mientras que AES-256 usa claves de 32 bytes (14 rondas).</li>
+              <li><strong>Espacio de búsqueda:</strong> AES-256 es inmune a ataques con computación cuántica gracias al algoritmo de Grover.</li>
+              <li><strong>Rendimiento:</strong> AES-128 es aproximadamente un 40% más rápido en hardware sin instrucciones dedicadas debido a que realiza menos rondas.</li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card theory-card">
+            <div class="theory-header">
+              <span class="number-badge">4</span>
+              <h3>Las 4 Operaciones de AES</h3>
+            </div>
+            <p>En cada ronda (excepto la última y la 0), se ejecutan estas operaciones:</p>
+            <ol>
+              <li><strong>SubBytes:</strong> Reemplazo no lineal utilizando una tabla fija (S-Box) basada en el inverso multiplicativo en el campo de Galois $\text{GF}(2^8)$ y una transformación afín. Rompe la linealidad del cifrado.</li>
+              <li><strong>ShiftRows:</strong> Permutación lineal que realiza un desplazamiento cíclico a la izquierda en las filas de la matriz de estado. Proporciona <em>difusión</em> entre columnas.</li>
+              <li><strong>MixColumns:</strong> Multiplicación de cada columna de la matriz de estado por un polinomio constante sobre $\text{GF}(2^8)$. Otorga alta <em>difusión</em> entre bytes.</li>
+              <li><strong>AddRoundKey:</strong> Operación XOR bit a bit entre la matriz de estado y la clave correspondiente a la ronda actual. Aporta <em>confusión</em> y depende de la clave secreta.</li>
+            </ol>
+          </div>
+
+          <!-- Card 4.5: S-Box interactiva -->
+          <div class="card theory-card wide">
+            <div class="theory-header">
+              <span class="number-badge">⚙️</span>
+              <h3>Tabla S-Box Interactiva (Rijndael)</h3>
+            </div>
+            <p>Pasa el cursor sobre los bytes en la tabla o ingresa un byte en hexadecimal (00-FF) en el buscador para ver su sustitución directa en la S-Box de AES y su correspondiente valor inverso.</p>
+            
+            <div class="sbox-lookup-container" style="display: flex; flex-direction: column; gap: 16px; margin-top: 10px;">
+              <div class="sbox-input-group" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: rgba(0,0,0,0.15); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <div class="form-group" style="margin-bottom: 0; width: auto; flex-grow: 1;">
+                  <label for="sbox-lookup-input" style="margin-bottom: 4px; display: block;">Buscar Byte (Hex):</label>
+                  <input id="sbox-lookup-input" type="text" maxlength="2" placeholder="Ej. 1f" class="code-font" style="width: 120px; text-transform: uppercase;">
+                </div>
+                <div id="sbox-lookup-result" class="sbox-lookup-result-msg" style="font-family: var(--font-mono); font-size: 0.95rem; color: var(--primary); font-weight: 700; flex-grow: 2; padding-top: 20px;">
+                  Sustitución S-Box: <span style="color: var(--accent-cyan);">--</span> | Inversa: <span style="color: var(--accent-purple);">--</span>
+                </div>
+              </div>
+              
+              <div class="sbox-grid-scroll" style="width: 100%; overflow-x: auto; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: rgba(0, 0, 0, 0.2); padding: 12px;">
+                <table class="sbox-grid-table code-font" id="sbox-interactive-table" style="border-collapse: collapse; width: 100%; font-size: 0.8rem; text-align: center; font-family: var(--font-mono);">
+                  <!-- Dinámicamente poblada -->
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card theory-card wide">
+            <div class="theory-header">
+              <span class="number-badge">5</span>
+              <h3>Justificación de Defensa de Software (Real vs Pedagógico)</h3>
+            </div>
+            <div class="defense-callout">
+              <p><strong>¿Por qué incluimos ambas implementaciones de AES?</strong></p>
+              <p>Para la presentación ante el profesor, esta suite de software se construyó bajo dos enfoques fundamentales:</p>
+              <div class="defense-bullets">
+                <div>
+                  <h4>1. Enfoque Educativo (AES-128 ECB paso a paso)</h4>
+                  <p>Permite demostrar que comprendemos el diseño algebraico del estándar (la sustitución S-box, el desplazamiento cíclico de ShiftRows, el álgebra del campo de Galois de MixColumns y la expansión de la clave). Es ideal para la cátedra de criptografía porque muestra de forma interactiva las matrices internas de estado, imposibles de ver en una caja negra.</p>
+                </div>
+                <div>
+                  <h4>2. Enfoque de Seguridad Real (AES-256-GCM Web Crypto)</h4>
+                  <p>En el mundo profesional, <strong>nunca se debe programar criptografía a mano</strong> para producción, ya que las implementaciones personalizadas son vulnerables a ataques de canales laterales (side-channel attacks, como temporización). Por tanto, la suite incluye la versión nativa que utiliza las instrucciones criptográficas directas del procesador, operando en modo GCM para asegurar confidencialidad e integridad del mensaje.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="src/algorithms/euclid.js"></script>
+  <script src="src/algorithms/aes-webcrypto.js"></script>
+  <script src="src/algorithms/aes-pedagogical.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

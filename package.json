@@ -1,0 +1,11 @@
+{
+  "name": "criptografia-15-julio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Repositorio academico para Euclides, Euclides extendido y AES con interfaz.",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python -m http.server 8080"
+  },
+  "devDependencies": {}
+}
